@@ -1,0 +1,500 @@
+/* ==========================================================================
+   CSS VARIABLES & RESET
+   ========================================================================== */
+:root {
+    --bg-color: #F4F1EB; /* Warm cream/off-white */
+    --text-color: #111111; /* Rich black */
+    --accent-color: #FF3E1A; /* Vibrant Tomato Red */
+    
+    --font-sans: 'Inter', sans-serif;
+    --font-heading: 'Oswald', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   STICKY NAVIGATION
+   ========================================================================== */
+#menu-nav {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background-color: rgba(17, 17, 17, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 0.5rem 1.5rem;
+    border-radius: 100px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    padding: 0.5rem 0;
+    display: block;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.nav-links a.active {
+    opacity: 1;
+    color: var(--accent-color);
+}
+
+.nav-indicator {
+    position: absolute;
+    bottom: 0.2rem;
+    left: 0;
+    height: 3px;
+    background-color: var(--accent-color);
+    border-radius: 3px;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1;
+    width: 0; /* Set via JS */
+}
+
+/* ==========================================================================
+   MAGAZINE COVER HEADER
+   ========================================================================== */
+.magazine-cover {
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-md);
+    border-bottom: 2px solid var(--text-color);
+}
+
+.cover-top-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.cover-title-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.cover-title {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    line-height: 0.85;
+    width: 100%;
+}
+
+.title-five-star {
+    font-size: clamp(4rem, 18vw, 12rem);
+    color: var(--accent-color);
+    letter-spacing: -2px;
+}
+
+.title-fast-food {
+    font-size: clamp(3.5rem, 16vw, 10rem);
+    letter-spacing: -1px;
+    text-align: right;
+}
+
+.cover-bottom-meta {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.meta-center {
+    font-size: 2rem;
+    color: var(--accent-color);
+}
+
+.meta-right {
+    text-align: right;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   SECTIONS & TYPOGRAPHY
+   ========================================================================== */
+.menu-section {
+    padding: var(--spacing-lg) var(--spacing-sm);
+    border-bottom: 1px solid rgba(17, 17, 17, 0.2);
+}
+
+.section-intro {
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+}
+
+.intro-number {
+    font-family: var(--font-serif);
+    font-size: clamp(4rem, 12vw, 8rem);
+    font-style: italic;
+    color: var(--accent-color);
+    line-height: 0.8;
+}
+
+.intro-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 10vw, 6rem);
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-top: 0.5rem;
+}
+
+.intro-subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-top: 1rem;
+    border-top: 1px solid var(--text-color);
+    padding-top: 0.5rem;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   MENU LIST & ITEMS
+   ========================================================================== */
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.regular-item {
+    display: flex;
+    align-items: baseline;
+    font-size: clamp(1rem, 4vw, 1.25rem);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.1);
+}
+
+.item-num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.8em;
+    color: var(--accent-color);
+    width: 2rem;
+    flex-shrink: 0;
+}
+
+.item-name {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.small-caps {
+    font-family: var(--font-sans);
+    font-size: 0.6em;
+    letter-spacing: 0;
+    font-weight: 400;
+    color: #666;
+}
+
+.item-dots {
+    flex-grow: 1;
+    border-bottom: 2px dotted rgba(17, 17, 17, 0.2);
+    margin: 0 10px;
+    position: relative;
+    top: -6px;
+}
+
+.item-price {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   EDITORIAL HIGHLIGHT ITEMS
+   ========================================================================== */
+.highlight-item {
+    margin: var(--spacing-md) 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: end;
+}
+
+.highlight-num {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-style: italic;
+    line-height: 0.8;
+    color: rgba(17, 17, 17, 0.1);
+    align-self: start;
+}
+
+.highlight-text {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 0.9;
+    letter-spacing: -1px;
+}
+
+.highlight-price {
+    grid-column: 2;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-top: 0.5rem;
+}
+
+/* Alternate Highlights */
+.alt-highlight {
+    text-align: right;
+    grid-template-columns: 1fr auto;
+}
+.alt-highlight .highlight-num {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+}
+.alt-highlight .highlight-text {
+    grid-column: 1;
+    grid-row: 1;
+}
+.alt-highlight .highlight-price {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.accent-highlight .highlight-text {
+    color: var(--accent-color);
+}
+
+/* ==========================================================================
+   DECORATIVE ELEMENTS
+   ========================================================================== */
+.decorative-break {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: var(--spacing-md) 0;
+}
+
+.break-line {
+    flex-grow: 1;
+    height: 1px;
+    background-color: var(--text-color);
+}
+
+.break-text {
+    font-family: var(--font-heading);
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+}
+
+.section-outro {
+    margin-top: var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.outro-fraction {
+    font-family: var(--font-serif);
+    font-style: italic;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.magazine-footer {
+    padding: var(--spacing-xl) var(--spacing-sm) calc(var(--spacing-xl) * 2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--spacing-md);
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.footer-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 8vw, 4rem);
+    line-height: 0.9;
+    letter-spacing: -1px;
+    color: var(--accent-color);
+}
+
+.footer-slogan {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+.footer-stars {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    letter-spacing: 0.5rem;
+}
+
+.footer-closed {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.25rem;
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+.delay-6 { transition-delay: 0.6s; }
+
+/* ==========================================================================
+   DESKTOP / WIDE SCREENS
+   ========================================================================== */
+@media (min-width: 768px) {
+    .magazine-cover {
+        padding: var(--spacing-md) var(--spacing-md) var(--spacing-lg);
+    }
+    
+    .menu-section {
+        padding: var(--spacing-xl) var(--spacing-md);
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: var(--spacing-xl);
+    }
+    
+    .section-intro {
+        position: sticky;
+        top: 2rem;
+        height: fit-content;
+    }
+    
+    .section-outro {
+        grid-column: 1 / -1;
+    }
+    
+    .highlight-item {
+        margin: var(--spacing-lg) 0;
+    }
+    
+    .decorative-break {
+        margin: var(--spacing-lg) 0;
+    }
+}
+
+@media (min-width: 1200px) {
+    .menu-section {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding-left: var(--spacing-lg);
+        padding-right: var(--spacing-lg);
+        grid-template-columns: 1fr 3fr;
+    }
+    
+    .menu-list {
+        column-count: 2;
+        column-gap: 4rem;
+        display: block;
+    }
+    
+    .menu-item {
+        break-inside: avoid;
+        margin-bottom: 1.5rem;
+    }
+    
+    .highlight-item {
+        column-span: all;
+    }
+    
+    .decorative-break {
+        column-span: all;
+    }
+    
+    #menu-nav {
+        left: auto;
+        right: 2rem;
+        bottom: auto;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 1.5rem 1rem;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+    }
+    
+    .nav-indicator {
+        bottom: auto;
+        left: 0;
+        top: 0; /* Set via JS */
+        width: 3px;
+        height: 0; /* Set via JS */
+    }
+}
